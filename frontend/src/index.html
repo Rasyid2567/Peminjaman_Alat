@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="id">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Kelola Alat - AlatStore</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    .sidebar-wrapper {
+      position: relative;
+      width: 14rem;
+      min-width: 14rem;
+      flex: 0 0 14rem;
+      height: auto;
+      align-self: stretch;
+    }
+
+    .content-wrapper {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .cart-badge {
+      position: absolute;
+      top: -8px;
+      right: -8px;
+      background: #ef4444;
+      color: white;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      font-size: 11px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: bold;
+    }
+
+    .modal-overlay {
+      background: rgba(0, 0, 0, 0.5);
+      backdrop-filter: blur(4px);
+    }
+
+    .btn-cart {
+      transition: all 0.3s ease;
+    }
+
+    .btn-cart:hover {
+      transform: scale(1.05);
+    }
+
+    .btn-cart:active {
+      transform: scale(0.95);
+    }
+
+  </style>
+</head>
+
+<body class="bg-orange-50 min-h-screen flex flex-col font-sans">
+
+  <header class="bg-orange-500 text-white p-5 shadow sticky top-0 z-50">
+    <div class="max-w-7xl mx-auto flex items-center justify-between">
+      <div>
+        <h1 class="text-2xl md:text-3xl font-bold">PeminjamanAlat</h1>
+        <p class="text-xs md:text-sm">Boleh dipinjam, tapi jangan lupa dikembalikan.</p>
+      </div>
+      <div class="flex items-center gap-3">
+        <div id="cartContainer" class="relative hidden">
+          <button onclick="navigasiKe('halamanStore')"
+            class="bg-white/20 hover:bg-white/30 text-white px-3 py-2 rounded-lg font-semibold text-sm transition">
+            🛒 Keranjang
+            <span id="cartCount" class="cart-badge hidden">0</span>
+          </button>
+        </div>
+        <span id="namaUserHeader"
+          class="hidden bg-white text-orange-500 px-4 py-2 rounded-lg font-semibold text-sm"></span>
+        <button id="tombolLoginHeader" onclick="navigasiKe('halamanLogin')"
+          class="bg-white text-orange-500 px-5 py-2 rounded-lg font-semibold hover:bg-orange-50 text-sm">Login</button>
+        <button id="tombolDashboardHeader" onclick="navigasiKe('halamanDashboard')"
+          class="hidden bg-white text-orange-500 px-5 py-2 rounded-lg font-semibold hover:bg-orange-50 text-sm">Dashboard</button>
+        <button id="tombolLogoutHeader" onclick="logout()"
+          class="hidden bg-red-500 hover:bg-red-600 text-white px-5 py-2 rounded-lg font-semibold text-sm">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <!-- CONTAINER UTAMA -->
+  <div class="flex flex-1 relative items-stretch ">
+
+    <aside id="sidebarAdmin" class="bg-white shadow-xl z-30 border-r  sidebar-wrapper">
+      <div class="p-4 border-b border-gray-200">
+        <h2 class="text-base font-bold text-gray-800 tracking-wide uppercase">MENU ADMIN</h2>
+      </div>
+      <nav class="py-2 text-sm">
+        <a href="#" id="menu-halamanDashboard" onclick="navigasiKe('halamanDashboard')"
+          class="block px-5 py-3 font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-500 transition border-l-4 border-transparent">Dashboard</a>
+        <a href="#" id="menu-halamanKelolaAlat" onclick="navigasiKe('halamanKelolaAlat')"
+          class="block px-5 py-3 font-semibold hover:bg-orange-50 hover:text-orange-500 transiti  on border-l-4 bg-orange-100 text-orange-500 border-orange-500">Kelola
+          Alat</a>
+        <a href="#" id="menu-halamanKelolaKategori" onclick="navigasiKe('halamanKelolaKategori')"
+          class="block px-5 py-3 font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-500 transition border-l-4 border-transparent">Kelola
+          Kategori</a>
+        <a href="#" id="menu-halamanKelolaTransaksi" onclick="navigasiKe('halamanKelolaTransaksi')"
+          class="block px-5 py-3 font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-500 transition border-l-4 border-transparent">Kelola
+          Peminjaman
+        </a>
+      </nav>
+    </aside>
+
+    <div class="flex-1 min-w-0 p-6 content-wrapper">
+
+      <!-- HALAMAN KELOLA PRODUK -->
+      <div id="halamanKelolaAlat" class="modul-halaman">
+        <div class="flex justify-between items-center mb-6">
+          <div>
+            <h1 class="text-2xl font-bold">Kelola Alat</h1>
+            <p class="text-gray-500 text-sm">Atur daftar alat terdaftar PeminjamanAlat</p>
+          </div>
+          <button onclick="bukaModalProduk()"
+            class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold">+ Tambah
+            Alat</button>
+        </div>
+        <div class="bg-white rounded-xl shadow overflow-x-auto">
+          <table class="w-full text-left text-sm">
+            <thead class="bg-gray-200">
+              <tr>
+                <th class="p-4">ID Alat</th>
+                <th class="p-4">ID Kategori</th>
+                <th class="p-4">Nama Alat</th>
+                <th class="p-4">Kondisi</th>
+                <th class="p-4">Stok</th>
+                <th class="p-4 text-center">Lokasi</th>
+              </tr>
+            </thead>
+            <tbody id="tabelAlat"></tbody>
+          </table>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <script>
+    // DATA GLOBAL (Link Unsplash yang stabil)
+        let dataAlat = JSON.parse(localStorage.getItem("alat")) || [
+            { id: 2, nama: "Kamera DSLR Canon", kondisi: "Baik", stok: 5,lokasi: "Loker Multimedia 1", kategori: "Komputer & Jaringan", img: "https://down-id.img.susercontent.com/file/bd6b74e20228bf54cee2d891804fae5d" },
+            { id: 3, nama: "Multimeter Digital", kondisi: "Baik", stok: 20,lokasi: "Rak Elektro C", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTGJ69AlpQ1qRb3AQbzrFnrbY9FFpvKHg1sE_ypJi_1hg&s=10" },
+            {id: 2, nama: "Kamera", kondisi: "alhamdulillah", stok: 100,lokasi: "Jl.doho", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSAV0Jwl13__W7xQ1ldMqXkiiyUssC3sbUCXEPACLzNAg&s=10" },
+            { id: 2, nama: "Kamera", kondisi: "alhamdulillah", stok: 100,lokasi: "Jl.doho", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVCw5_QrDnIyZ8oUftyiQ-2EzQNK4sGGG9UXRNLV03fQ&s" },
+            { id: 2, nama: "Kamera", kondisi: "alhamdulillah", stok: 98,lokasi: "Jl.doho", img: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQVCw5_QrDnIyZ8oUftyiQ-2EzQNK4sGGG9UXRNLV03fQ&s" },
+        ];
+
+        function navigasiKe(idHalaman) {
+            const userRole = localStorage.getItem("userRole");
+            const isLogin = localStorage.getItem("isLogin") === "true";
+
+            // CUSTOMER TIDAK BOLEH MEMBUKA HALAMAN ADMIN
+            if (
+                isLogin &&
+                userRole !== "admin" &&
+                (
+
+                    idHalaman === "halamanDashboard" ||
+                    idHalaman === "halamanKelolaProduk" ||
+                    idHalaman === "halamanKelolaKategori" 
+
+                    
+                )
+            ) {
+                window.location.href = "index.html";
+                return;
+            }
+
+            // Dashboard berada di file ini
+            if (idHalaman === "halamanDashboard") {
+
+                const sidebar = document.getElementById("sidebarAdmin");
+                if (isLogin && userRole === "admin") {
+                    sidebar.classList.remove("hidden");
+                } else {
+                    sidebar.classList.add("hidden");
+                }
+
+                document.querySelectorAll("#sidebarAdmin nav a").forEach(link => {
+                    link.classList.remove("bg-orange-100", "text-orange-500", "border-orange-500");
+                    link.classList.add("border-transparent", "text-gray-700");
+                });
+
+                const currentActiveMenu = document.getElementById("menu-" + idHalaman);
+                if (currentActiveMenu && userRole === "admin") {
+                    currentActiveMenu.classList.add("bg-orange-100", "text-orange-500", "border-orange-500");
+                    currentActiveMenu.classList.remove("border-transparent", "text-gray-700");
+                }
+
+                renderDashboardStats();
+                window.scrollTo(0, 0);
+                return;
+            }
+
+            const halamanFile = {
+                halamanStore: "index.html",
+                halamanLogin: "dashboard.html",
+                halamanKelolaProduk: "produk.html",
+                halamanKelolaKategori: "kategori.html"
+            };
+
+            if (halamanFile[idHalaman]) {
+                window.location.href = halamanFile[idHalaman];
+            }
+        }
+
+        async function tampilkan_alat() {
+          const data = await (await fetch("http://localhost:3000/api/alat")).json()
+
+          console.log(data);
+
+        }
+
+        tampilkan_alat()
+  </script>
+          
+
+</html>

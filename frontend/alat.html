@@ -1,0 +1,495 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Alat - PeminjamanAlat</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .sidebar-wrapper {
+            position: relative;
+            width: 14rem;
+            min-width: 14rem;
+            flex: 0 0 14rem;
+            align-self: stretch;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            min-width: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-orange-50 min-h-screen flex flex-col font-sans">
+
+    <!-- HEADER -->
+    <header class="bg-orange-500 text-white p-5 shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex items-center">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold">
+                    PeminjamanAlat
+                </h1>
+                <p class="text-xs md:text-sm">
+                    Sistem Informasi Peminjaman Alat Sekolah
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTAINER UTAMA -->
+    <div class="flex flex-1 relative items-stretch">
+
+        <!-- SIDEBAR -->
+        <aside id="sidebarAdmin"
+            class="bg-white shadow-xl z-30 border-r sidebar-wrapper">
+
+            <nav class="py-2 text-sm">
+
+                <a href="index.html"
+                    class="block px-5 py-3 font-semibold bg-orange-100 text-orange-500 border-l-4 border-orange-500">
+                    Kelola Alat
+                </a>
+
+                <a href="kategori.html"
+                    class="block px-5 py-3 font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-500 border-l-4 border-transparent">
+                    Kelola Kategori
+                </a>
+
+                <a href="peminjaman.html"
+                    class="block px-5 py-3 font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-500 border-l-4 border-transparent">
+                    Kelola Peminjaman
+                </a>
+
+            </nav>
+        </aside>
+
+        <!-- KONTEN -->
+        <main class="flex-1 min-w-0 p-6 content-wrapper">
+
+            <div class="flex flex-wrap justify-between items-center gap-3 mb-6">
+
+                <div>
+                    <h1 class="text-2xl font-bold">
+                        Kelola Alat
+                    </h1>
+
+                    <p class="text-gray-500 text-sm">
+                        Kelola data alat yang tersedia untuk dipinjam
+                    </p>
+                </div>
+
+                <button onclick="bukaModalAlat()"
+                    class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold">
+                    + Tambah Alat
+                </button>
+
+            </div>
+
+            <!-- TABEL ALAT -->
+            <div class="bg-white rounded-xl shadow overflow-x-auto">
+
+                <table class="w-full text-left text-sm border-collapse">
+
+                    <thead class="bg-orange-500 text-white">
+                        <tr>
+                            <th class="p-4">No</th>
+                            <th class="p-4">Nama Alat</th>
+                            <th class="p-4">Kategori</th>
+                            <th class="p-4">Kondisi</th>
+                            <th class="p-4">Stok</th>
+                            <th class="p-4">Lokasi</th>
+                            <th class="p-4 text-center">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelAlat">
+                        <tr>
+                            <td colspan="7" class="p-4 text-center">
+                                Memuat data...
+                            </td>
+                        </tr>
+                    </tbody>
+
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL ALAT -->
+    <div id="modalAlat"
+        class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+
+        <div class="bg-white rounded-xl w-full max-w-md overflow-hidden text-sm shadow-2xl">
+
+            <div class="bg-orange-500 text-white p-4 flex justify-between items-center">
+
+                <h2 id="judulModalAlat" class="text-lg font-bold">
+                    Tambah Alat
+                </h2>
+
+                <button onclick="tutupModalAlat()" class="text-2xl">
+                    &times;
+                </button>
+
+            </div>
+
+            <div class="p-6 space-y-4">
+
+                <input type="hidden" id="idAlat">
+
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Nama Alat
+                    </label>
+
+                    <input type="text" id="namaAlat"
+                        placeholder="Masukkan nama alat"
+                        class="w-full border rounded-md px-3 py-2">
+                </div>
+
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Kategori
+                    </label>
+
+                    <select id="idKategori"
+                        class="w-full border rounded-md px-3 py-2">
+
+                        <option value="">Pilih kategori</option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Kondisi
+                    </label>
+
+                    <select id="kondisi"
+                        class="w-full border rounded-md px-3 py-2">
+
+                        <option value="Baik">Baik</option>
+                        <option value="Rusak">Rusak</option>
+                        <option value="Perlu Perbaikan">Perlu Perbaikan</option>
+
+                    </select>
+                </div>
+
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Stok
+                    </label>
+
+                    <input type="number" id="stok" min="0"
+                        class="w-full border rounded-md px-3 py-2">
+                </div>
+
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Lokasi
+                    </label>
+
+                    <input type="text" id="lokasi"
+                        placeholder="Contoh: Lemari Jaringan A"
+                        class="w-full border rounded-md px-3 py-2">
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+
+                    <button onclick="tutupModalAlat()"
+                        class="px-4 py-2 border rounded-md">
+                        Batal
+                    </button>
+
+                    <button onclick="simpanAlat()"
+                        class="px-5 py-2 bg-orange-500 text-white rounded-md">
+                        Simpan
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-orange-500 text-white mt-auto">
+
+        <div class="max-w-7xl mx-auto p-6 text-center">
+
+            <h3 class="text-base font-bold">
+                PeminjamanAlat
+            </h3>
+
+            <p class="text-xs mt-1">
+                Sistem Informasi Peminjaman Alat Sekolah
+            </p>
+
+            <p class="mt-3 text-xs">
+                © 2026 PeminjamanAlat. All Rights Reserved.
+            </p>
+
+        </div>
+    </footer>
+
+    <script>
+
+        // koneksi backend
+        const API = "http://localhost:3000/api";
+
+        let dataAlat = [];
+        let dataKategori = [];
+
+       document.addEventListener("DOMContentLoaded", async function () {
+    await muatKategori();
+    await muatAlat();
+});
+
+        // mengambil data kategori
+        async function muatKategori() {
+            try {
+                const response = await fetch(`${API}/kategori`);
+                if (!response.ok) {
+                    throw new Error("Gagal mengambil data kategori");
+                }
+                dataKategori = await response.json();
+                const pilihan = document.getElementById("idKategori");
+                pilihan.innerHTML = '<option value="">Pilih kategori</option>';
+                dataKategori.forEach(kategori => {
+                    pilihan.innerHTML += `
+                        <option value="${kategori.id_kategori}">
+                            ${escapeHtml(kategori.nama_kategori)}
+                        </option>
+                    `;
+                });
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        // mengambil data alat
+        async function muatAlat() {
+            const tabel = document.getElementById("tabelAlat");
+            try {
+                tabel.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="p-4 text-center">
+                            Memuat data...
+                        </td>
+                    </tr>
+                `;
+                const response = await fetch(`${API}/alat`);
+                if (!response.ok) {
+                    throw new Error("Gagal mengambil data alat");
+                }
+                const hasil = await response.json();
+                if (!Array.isArray(hasil)) {
+                    throw new Error("Format data alat dari server tidak sesuai");
+                }
+                dataAlat = hasil;
+                renderTabelAlat();
+
+            } catch (error) {
+                tabel.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="p-4 text-center text-red-500">
+                            ${escapeHtml(error.message)}
+                            <br>
+                            Periksa koneksi backend!
+                        </td>
+                    </tr>
+                `;
+            }
+        }
+
+        // menampilkan data alat
+        function renderTabelAlat() {
+            const tabel = document.getElementById("tabelAlat");
+            if (dataAlat.length === 0) {
+                tabel.innerHTML = `
+                    <tr>
+                        <td colspan="7" class="p-4 text-center">
+                            Belum ada data alat.
+                        </td>
+                    </tr>
+                `;
+                return;
+            }
+
+            tabel.innerHTML = dataAlat.map((alat, index) => {
+                const kategori = dataKategori.find(
+                    k => Number(k.id_kategori) === Number(alat.id_kategori)
+                );
+
+                return `
+                    <tr class="border-b hover:bg-orange-50">
+                        <td class="p-4">${index + 1}</td>
+                        <td class="p-4 font-semibold">
+                            ${escapeHtml(alat.nama_alat)}
+                        </td>
+                        <td class="p-4">
+                            ${escapeHtml(kategori ? kategori.nama_kategori : "-")}
+                        </td>
+                        <td class="p-4">
+                            ${escapeHtml(alat.kondisi)}
+                        </td>
+                        <td class="p-4">
+                            ${escapeHtml(alat.stok)}
+                        </td>
+                        <td class="p-4">
+                            ${escapeHtml(alat.lokasi)}
+                        </td>
+                        <td class="p-4 text-center">
+                            <button onclick="editAlat(${Number(alat.id_alat)})"
+                                class="bg-blue-500 text-white px-3 py-1 rounded text-xs">
+                                Edit
+                            </button>
+                            <button onclick="hapusAlat(${Number(alat.id_alat)})"
+                                class="bg-red-500 text-white px-3 py-1 rounded text-xs">
+                                Hapus
+                            </button>
+                        </td>
+                    </tr>
+                `;
+            }).join("");
+        }
+
+        // membuka modal
+        function bukaModalAlat() {
+
+            document.getElementById("idAlat").value = "";
+            document.getElementById("namaAlat").value = "";
+            document.getElementById("idKategori").value = "";
+            document.getElementById("kondisi").value = "Baik";
+            document.getElementById("stok").value = "";
+            document.getElementById("lokasi").value = "";
+
+            document.getElementById("judulModalAlat").textContent = "Tambah Alat";
+
+            document.getElementById("modalAlat").classList.remove("hidden");
+
+        }
+
+
+        // menutup modal
+        function tutupModalAlat() {
+
+            document.getElementById("modalAlat").classList.add("hidden");
+
+        }
+
+
+        // simpan dan edit alat
+        async function simpanAlat() {
+
+            const id = document.getElementById("idAlat").value;
+            const nama_alat = document.getElementById("namaAlat").value.trim();
+            const id_kategori = document.getElementById("idKategori").value;
+            const kondisi = document.getElementById("kondisi").value;
+            const stok = document.getElementById("stok").value;
+            const lokasi = document.getElementById("lokasi").value.trim();
+
+            if (!nama_alat || !id_kategori || stok === "" || !lokasi) {
+                alert("Semua data alat harus diisi!");
+                return;
+            }
+
+            if (!Number.isSafeInteger(Number(stok)) || Number(stok) < 0) {
+                alert("Stok harus berupa bilangan bulat dan tidak boleh kurang dari 0!");
+                return;
+            }
+
+            const body = {
+                nama_alat,
+                id_kategori: Number(id_kategori),
+                kondisi,
+                stok: Number(stok),
+                lokasi
+            };
+
+            try {
+                const response = await fetch(
+                    id ? `${API}/alat/${id}` : `${API}/alat`,
+                    {
+                        method: id ? "PUT" : "POST",
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+                        body: JSON.stringify(body)
+                    }
+                );
+
+                const hasil = await response.json();
+                if (!response.ok) {
+                    throw new Error(hasil.message || "Gagal menyimpan data alat");
+                }
+
+                alert("Data alat berhasil disimpan!");
+                tutupModalAlat();
+                await muatAlat();
+
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+
+        // edit alat
+        function editAlat(id) {
+
+            const alat = dataAlat.find(
+                a => Number(a.id_alat) === Number(id)
+            );
+
+            if (!alat) return;
+            document.getElementById("idAlat").value = alat.id_alat;
+            document.getElementById("namaAlat").value = alat.nama_alat;
+            document.getElementById("idKategori").value = alat.id_kategori;
+            document.getElementById("kondisi").value = alat.kondisi;
+            document.getElementById("stok").value = alat.stok;
+            document.getElementById("lokasi").value = alat.lokasi;
+            document.getElementById("judulModalAlat").textContent = "Edit Alat";
+            document.getElementById("modalAlat").classList.remove("hidden");
+
+        }
+
+
+        // hapus alat
+        async function hapusAlat(id) {
+            if (!confirm("Yakin ingin menghapus alat ini?")) return;
+
+            try {
+                const response = await fetch(`${API}/alat/${id}`, {
+                    method: "DELETE"
+                });
+
+                const hasil = await response.json();
+                if (!response.ok) {
+                    throw new Error(hasil.message || "Gagal menghapus alat");
+
+                }
+                alert("Data alat berhasil dihapus!");
+                await muatAlat();
+                
+            } catch (error) {
+                alert(error.message);
+            }
+        }
+
+        // mencegah html dari data menjadi kode
+        function escapeHtml(teks) {
+            const div = document.createElement("div");
+            div.textContent = teks ?? "";
+
+            return div.innerHTML;
+
+        }
+
+    </script>
+
+</body>
+</html>

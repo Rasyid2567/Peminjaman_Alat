@@ -1,0 +1,490 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kelola Kategori - PeminjamanAlat</title>
+
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <style>
+        .sidebar-wrapper {
+            position: relative;
+            width: 14rem;
+            min-width: 14rem;
+            flex: 0 0 14rem;
+            align-self: stretch;
+        }
+
+        .content-wrapper {
+            flex: 1;
+            min-width: 0;
+        }
+    </style>
+</head>
+
+<body class="bg-orange-50 min-h-screen flex flex-col font-sans">
+
+    <!-- HEADER -->
+    <header class="bg-orange-500 text-white p-5 shadow sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex items-center justify-between">
+            <div>
+                <h1 class="text-2xl md:text-3xl font-bold">
+                    PeminjamanAlat
+                </h1>
+                <p class="text-xs md:text-sm">
+                    Sistem Informasi Peminjaman Alat Sekolah
+                </p>
+            </div>
+        </div>
+    </header>
+
+    <!-- CONTAINER UTAMA -->
+    <div class="flex flex-1 relative items-stretch">
+
+        <!-- SIDEBAR -->
+        <aside class="bg-white shadow-xl z-30 border-r sidebar-wrapper">
+
+            <div class="p-4 border-b border-gray-200"></div>
+
+            <nav class="py-2 text-sm">
+
+                <a href="alat.html"
+                    class="block px-5 py-3 font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-500 border-l-4 border-transparent">
+                    Kelola Alat
+                </a>
+
+                <a href="kategori.html"
+                    class="block px-5 py-3 font-semibold bg-orange-100 text-orange-500 border-l-4 border-orange-500">
+                    Kelola Kategori
+                </a>
+
+                <a href="peminjaman.html"
+                    class="block px-5 py-3 font-semibold text-gray-700 hover:bg-orange-50 hover:text-orange-500 border-l-4 border-transparent">
+                    Kelola Peminjaman
+                </a>
+
+            </nav>
+        </aside>
+
+        <!-- KONTEN -->
+        <main class="flex-1 min-w-0 p-6 content-wrapper">
+
+            <div class="flex justify-between items-center mb-6">
+
+                <div>
+                    <h1 class="text-2xl font-bold">
+                        Kelola Kategori
+                    </h1>
+
+                    <p class="text-gray-500 text-sm">
+                        Kelompokkan alat berdasarkan jenisnya
+                    </p>
+                </div>
+
+                <button onclick="bukaModalKategori()"
+                    class="bg-orange-500 hover:bg-orange-600 text-white px-5 py-2.5 rounded-lg text-sm font-semibold">
+                    + Tambah Kategori
+                </button>
+
+            </div>
+
+            <!-- TABEL KATEGORI -->
+            <div class="bg-white rounded-xl shadow overflow-x-auto">
+
+                <table class="w-full text-left text-sm border-collapse">
+
+                    <thead class="bg-orange-500 text-white">
+                        <tr>
+                            <th class="p-4 w-16">No</th>
+                            <th class="p-4">Nama Kategori</th>
+                            <th class="p-4">Deskripsi</th>
+                            <th class="p-4 text-center w-40">Aksi</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="tabelKategori">
+
+                        <tr>
+                            <td colspan="4" class="p-4 text-center">
+                                Memuat data...
+                            </td>
+                        </tr>
+
+                    </tbody>
+
+                </table>
+            </div>
+
+        </main>
+    </div>
+
+    <!-- MODAL KATEGORI -->
+    <div id="modalKategori"
+        class="hidden fixed inset-0 bg-black/50 flex items-center justify-center p-4 z-50">
+
+        <div class="bg-white rounded-xl w-full max-w-md overflow-hidden text-sm shadow-2xl">
+
+            <div class="bg-orange-500 text-white p-4 flex justify-between items-center">
+
+                <h2 id="judulModalKat" class="text-lg font-bold">
+                    Tambah Kategori
+                </h2>
+
+                <button onclick="tutupModalKategori()"
+                    class="text-2xl">
+                    &times;
+                </button>
+
+            </div>
+
+            <div class="p-6 space-y-4">
+
+                <input type="hidden" id="katId">
+
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Nama Kategori:
+                    </label>
+
+                    <input type="text" id="katNamaIn"
+                        placeholder="Contoh: Komputer & Jaringan"
+                        class="w-full border rounded-md px-3 py-2">
+                </div>
+
+                <div>
+                    <label class="block font-semibold mb-1">
+                        Deskripsi:
+                    </label>
+
+                    <textarea id="katKetIn"
+                        placeholder="Masukkan deskripsi kategori..."
+                        class="w-full border rounded-md px-3 py-2 h-20 resize-none"></textarea>
+                </div>
+
+                <div class="flex justify-end gap-2 pt-2">
+
+                    <button onclick="tutupModalKategori()"
+                        class="px-4 py-2 border rounded-md">
+                        Batal
+                    </button>
+
+                    <button onclick="simpanKategori()"
+                        class="px-5 py-2 bg-orange-500 hover:bg-orange-600 text-white rounded-md">
+                        Simpan
+                    </button>
+
+                </div>
+
+            </div>
+        </div>
+    </div>
+
+    <!-- FOOTER -->
+    <footer class="bg-orange-500 text-white mt-auto">
+
+        <div class="max-w-7xl mx-auto p-6 text-center">
+
+            <h3 class="text-base font-bold">
+                PeminjamanAlat
+            </h3>
+
+            <p class="text-xs mt-1">
+                Sistem Informasi Peminjaman Alat Sekolah
+            </p>
+
+            <p class="mt-3 text-xs">
+                © 2026 PeminjamanAlat. All Rights Reserved.
+            </p>
+
+        </div>
+    </footer>
+
+
+    <!-- JAVASCRIPT -->
+    <script>
+
+        const API = "http://localhost:3000/api";
+
+        let dataKategori = [];
+
+
+        // MENJALANKAN PROGRAM
+        document.addEventListener("DOMContentLoaded", function () {
+            muatKategori();
+        });
+
+
+        // MENGAMBIL DATA KATEGORI
+        async function muatKategori() {
+
+            const tabel = document.getElementById("tabelKategori");
+
+            try {
+
+                tabel.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="p-4 text-center">
+                            Memuat data...
+                        </td>
+                    </tr>
+                `;
+
+                const response = await fetch(`${API}/kategori`);
+
+                if (!response.ok) {
+                    throw new Error("Gagal mengambil data kategori");
+                }
+
+                dataKategori = await response.json();
+
+                if (!Array.isArray(dataKategori)) {
+                    throw new Error("Format data kategori tidak sesuai");
+                }
+
+                renderTabelKategori();
+
+            } catch (error) {
+
+                console.error(error);
+
+                tabel.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="p-4 text-center text-red-500">
+                            Gagal memuat data kategori.
+                        </td>
+                    </tr>
+                `;
+
+            }
+        }
+
+
+        // MENAMPILKAN DATA KATEGORI
+        function renderTabelKategori() {
+
+            const tabel = document.getElementById("tabelKategori");
+
+            if (dataKategori.length === 0) {
+
+                tabel.innerHTML = `
+                    <tr>
+                        <td colspan="4" class="p-4 text-center">
+                            Belum ada data kategori.
+                        </td>
+                    </tr>
+                `;
+
+                return;
+            }
+
+            tabel.innerHTML = dataKategori.map((kategori, index) => `
+
+                <tr class="border-b hover:bg-orange-50">
+
+                    <td class="p-4 text-center">
+                        ${index + 1}
+                    </td>
+
+                    <td class="p-4 font-semibold">
+                        ${escapeHtml(kategori.nama_kategori)}
+                    </td>
+
+                    <td class="p-4">
+                        ${escapeHtml(kategori.deskripsi)}
+                    </td>
+
+                    <td class="p-4 text-center">
+
+                        <div class="flex gap-2 justify-center">
+
+                            <button onclick="editKategori(${Number(kategori.id_kategori)})"
+                                class="bg-blue-500 hover:bg-blue-600 text-white px-3 py-1 rounded text-xs">
+                                Edit
+                            </button>
+
+                            <button onclick="hapusKategori(${Number(kategori.id_kategori)})"
+                                class="bg-red-500 hover:bg-red-600 text-white px-3 py-1 rounded text-xs">
+                                Hapus
+                            </button>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+            `).join("");
+
+        }
+
+
+        // MEMBUKA MODAL
+        function bukaModalKategori() {
+
+            document.getElementById("katId").value = "";
+            document.getElementById("katNamaIn").value = "";
+            document.getElementById("katKetIn").value = "";
+
+            document.getElementById("judulModalKat").textContent =
+                "Tambah Kategori";
+
+            document.getElementById("modalKategori").classList.remove("hidden");
+
+        }
+
+
+        // MENUTUP MODAL
+        function tutupModalKategori() {
+
+            document.getElementById("modalKategori").classList.add("hidden");
+
+        }
+
+
+        // SIMPAN KATEGORI
+        async function simpanKategori() {
+
+            const id = document.getElementById("katId").value;
+
+            const nama_kategori =
+                document.getElementById("katNamaIn").value.trim();
+
+            const deskripsi =
+                document.getElementById("katKetIn").value.trim();
+
+            if (!nama_kategori) {
+
+                alert("Nama kategori harus diisi!");
+
+                return;
+            }
+
+            const body = {
+                nama_kategori,
+                deskripsi
+            };
+
+            try {
+
+                const response = await fetch(
+                    id ? `${API}/kategori/${id}` : `${API}/kategori`,
+                    {
+                        method: id ? "PUT" : "POST",
+
+                        headers: {
+                            "Content-Type": "application/json"
+                        },
+
+                        body: JSON.stringify(body)
+                    }
+                );
+
+                const hasil = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        hasil.message || "Gagal menyimpan kategori"
+                    );
+                }
+
+                alert("Kategori berhasil disimpan!");
+
+                tutupModalKategori();
+
+                await muatKategori();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(error.message);
+
+            }
+
+        }
+
+
+        // EDIT KATEGORI
+        function editKategori(id) {
+
+            const kategori = dataKategori.find(
+                k => Number(k.id_kategori) === Number(id)
+            );
+
+            if (!kategori) return;
+
+            document.getElementById("katId").value =
+                kategori.id_kategori;
+
+            document.getElementById("katNamaIn").value =
+                kategori.nama_kategori;
+
+            document.getElementById("katKetIn").value =
+                kategori.deskripsi || "";
+
+            document.getElementById("judulModalKat").textContent =
+                "Edit Kategori";
+
+            document.getElementById("modalKategori").classList.remove("hidden");
+
+        }
+
+
+        // HAPUS KATEGORI
+        async function hapusKategori(id) {
+
+            const kategori = dataKategori.find(
+                k => Number(k.id_kategori) === Number(id)
+            );
+
+            if (!kategori) return;
+
+            if (!confirm(`Yakin ingin menghapus kategori "${kategori.nama_kategori}"?`)) {
+                return;
+            }
+
+            try {
+
+                const response = await fetch(`${API}/kategori/${id}`, {
+                    method: "DELETE"
+                });
+
+                const hasil = await response.json();
+
+                if (!response.ok) {
+                    throw new Error(
+                        hasil.message || "Gagal menghapus kategori"
+                    );
+                }
+
+                alert("Kategori berhasil dihapus!");
+
+                await muatKategori();
+
+            } catch (error) {
+
+                console.error(error);
+
+                alert(error.message);
+
+            }
+
+        }
+
+
+        // MENCEGAH HTML DARI DATA MENJADI KODE
+        function escapeHtml(teks) {
+
+            const div = document.createElement("div");
+
+            div.textContent = teks ?? "";
+
+            return div.innerHTML;
+
+        }
+
+    </script>
+
+</body>
+</html>
